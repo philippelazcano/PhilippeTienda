@@ -1,0 +1,18 @@
+{% extends "productos/base.html" %}
+{% block title %}{{ producto.nombre }} — Philippe Tienda pro{% endblock %}
+{% block content %}
+  <a class="btn btn-link p-0 mb-3" href="{% url 'inicio' %}">← Volver</a>
+  <div class="row g-4">
+    <div class="col-md-6">
+      {% if producto.imagen %}<img src="{{ producto.imagen.url }}" class="img-fluid rounded border" alt="{{ producto.nombre }}">
+      {% else %}<img src="https://via.placeholder.com/900x600?text={{ producto.nombre|urlencode }}" class="img-fluid rounded border" alt="{{ producto.nombre }}">{% endif %}
+    </div>
+    <div class="col-md-6">
+      <h1 class="h4">{{ producto.nombre }}</h1>
+      <div class="text-secondary mb-1">{{ producto.categoria.nombre }}</div>
+      <div class="fs-4 fw-bold mb-2">${{ producto.precio }}</div>
+      <p class="mb-1"><strong>Stock:</strong> {{ producto.stock }}</p>
+      <p>{{ producto.descripcion|default:"Sin descripción." }}</p>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "productos/base.html" %}
+{% block title %}{{ categoria.nombre }} — Philippe Tienda pro{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Categoría: {{ categoria.nombre }}</h1>
+    <a class="btn btn-outline-secondary" href="{% url 'inicio' %}">← Volver</a>
+  </div>
+  <div class="row g-3">
+    {% for p in productos %}
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100">
+          {% if p.imagen %}<img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}">
+          {% else %}<img src="https://via.placeholder.com/600x400?text={{ p.nombre|urlencode }}" class="card-img-top" alt="{{ p.nombre }}">{% endif %}
+          <div class="card-body">
+            <h3 class="fs-6"><a class="text-decoration-none" href="{% url 'detalle' p.slug %}">{{ p.nombre }}</a></h3>
+            <div class="fw-bold">${{ p.precio }}</div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="alert alert-secondary">No hay productos en esta categoría.</div></div>
+    {% endfor %}
+  </div>
+{% endblock %}
